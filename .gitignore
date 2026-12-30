@@ -3,6 +3,7 @@
 ._*
 Thumbs.db
 Desktop.ini
+*:Zone.Identifier
 
 # Editors and IDEs
 .vscode/

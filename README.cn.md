@@ -23,10 +23,15 @@
 
 ## 当前已收录的 Skills
 
-| Skill 名称 | 路径 | 简要说明 |
-| --- | --- | --- |
-| `open-source-contributor` | [`skills/open-source-contributor/SKILL.md`](skills/open-source-contributor/SKILL.md) | 从本地异常和 GitHub Issue 中筛选贡献机会，复现问题、分析根因、制定修复计划并完成本地测试，准备 PR 并跟进评审。附 [Orca 贡献经验](skills/open-source-contributor/references/orca.md)。 |
-| `product-data-research` | [`skills/product-data-research/SKILL.md`](skills/product-data-research/SKILL.md) | 跨品类商品数据采集、补全与核验：支持按品牌/型号/品类建立商品库，从官方站点、手册、评测或图片提取技术参数，梳理装备兼容性与价格证据，并输出可追溯的 Excel 或 JSON 数据集。配套包含 [`references/records.md`](skills/product-data-research/references/records.md) 与 [`agents/openai.yaml`](skills/product-data-research/agents/openai.yaml)。 |
+| Skill 名称 | 路径 | 触发方式 | 简要说明 |
+| --- | --- | --- | --- |
+| `cross-verify` | [`skills/cross-verify/SKILL.md`](skills/cross-verify/SKILL.md) | 仅显式调用 | 调度全新隔离的独立 Agent（优先跨模型提供商）按结构化验收标准对已完成任务做无偏验收。配套包含 [`references/delegation-template.md`](skills/cross-verify/references/delegation-template.md) 与 [`references/verification-report-format.md`](skills/cross-verify/references/verification-report-format.md)。 |
+| `interrogate` | [`skills/interrogate/SKILL.md`](skills/interrogate/SKILL.md) | 仅显式调用 | 对抗式多 Agent 评审，主动尝试击破改动或设计，仅保留经实际运行验证成立的问题。 |
+| `principle-prove-it-works` | [`skills/principle-prove-it-works/SKILL.md`](skills/principle-prove-it-works/SKILL.md) | 仅显式调用 | 声明完成前直接针对真实产物做实测验证（运行功能、读取真实值、核对 diff），不依赖自述或代理指标。 |
+| `product-intel` | [`skills/product-intel/SKILL.md`](skills/product-intel/SKILL.md) | 自动 / 显式 | 跨品类商品数据采集、补全与核验：支持按品牌/型号/品类建立商品库，从官方站点、手册、评测或图片提取技术参数，梳理装备兼容性与价格证据，并输出可追溯的 Excel 或 JSON 数据集。配套包含 [`references/records.md`](skills/product-intel/references/records.md) 与 [`agents/openai.yaml`](skills/product-intel/agents/openai.yaml)。 |
+| `show-me-your-work` | [`skills/show-me-your-work/SKILL.md`](skills/show-me-your-work/SKILL.md) | 仅显式调用 | 为长周期或无人值守任务维护可审计的只追加 TSV 决策日志（`decisions.tsv`）与记录校验。配套包含 [`references/decision-log-template.tsv`](skills/show-me-your-work/references/decision-log-template.tsv) 与 [`scripts/log.sh`](skills/show-me-your-work/scripts/log.sh)。 |
+| `swarm` | [`skills/swarm/SKILL.md`](skills/swarm/SKILL.md) | 仅显式调用 | 并行扇出多个 worker 执行覆盖、竞速或探索任务，等待全部完成后汇总为单份报告。 |
+| `upstream-craft` | [`skills/upstream-craft/SKILL.md`](skills/upstream-craft/SKILL.md) | 自动 / 显式 | 从本地异常和 GitHub Issue 中筛选贡献机会，复现问题、分析根因、制定修复计划并完成本地测试，准备 PR 并跟进评审。附 [Orca 贡献经验](skills/upstream-craft/references/orca.md)。 |
 
 ## 使用方式
 
@@ -43,17 +48,17 @@
    ```bash
    # 项目级共享 skills 目录
    mkdir -p /path/to/your-project/.agents/skills
-   cp -r /path/to/47powers/skills/product-data-research /path/to/your-project/.agents/skills/
+   cp -r /path/to/47powers/skills/product-intel /path/to/your-project/.agents/skills/
 
    # 或用户级 skills 目录（按所用 Agent 路径调整）
    mkdir -p ~/.agents/skills
-   cp -r /path/to/47powers/skills/product-data-research ~/.agents/skills/
+   cp -r /path/to/47powers/skills/product-intel ~/.agents/skills/
    ```
 
    **或创建软链接以便跟随仓库更新：**
 
    ```bash
-   ln -s /path/to/47powers/skills/product-data-research ~/.agents/skills/product-data-research
+   ln -s /path/to/47powers/skills/product-intel ~/.agents/skills/product-intel
    ```
 
    常见的 Agent skills 目录包括 `<project>/.agents/skills/`、`~/.agents/skills/`、`~/.codex/skills/`、`~/.claude/skills/`、`~/.gemini/config/skills/` 等，请以实际使用的 Agent 配置为准。

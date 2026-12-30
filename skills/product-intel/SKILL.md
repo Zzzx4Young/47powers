@@ -1,5 +1,5 @@
 ---
-name: product-data-research
+name: product-intel
 description: Collect, enrich, and verify cross-category product data. Use when building a product catalog by brand, model, or category; researching prices online; extracting technical specifications from official websites, manuals, test reports, or images; and producing spec comparisons, compatibility mappings, and traceable Excel or JSON datasets. Do not invoke for copyediting or UI design alone.
 ---
 
