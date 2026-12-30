@@ -1,5 +1,5 @@
 ---
-name: open-source-contributor
+name: upstream-craft
 description: >
   Help users contribute to open-source projects. Use when finding contribution
   opportunities, triaging GitHub issues, reproducing bugs, planning minimal
